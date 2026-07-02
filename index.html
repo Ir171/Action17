@@ -1,0 +1,61 @@
+<div style="width: 82%; min-width: 400px; background: #f8f9fa; padding: 12px 16px; border-radius: 10px; font-family: Arial, sans-serif;">
+  
+  <!-- Заголовок по центру -->
+  <div style="font-size: 16px; font-weight: 700; margin-bottom: 8px; text-align: center; white-space: nowrap;">
+    ⚡ Шкала налоговой безопасности вашей компании
+  </div>
+
+  <!-- Подписи 0% и 100% -->
+  <div style="display: flex; justify-content: space-between; font-size: 12px; color: #555;">
+    <span>0%</span>
+    <span>100%</span>
+  </div>
+
+  <!-- Серая шкала -->
+  <div style="width: 100%; height: 12px; background: #d1d5db; border-radius: 6px; margin: 4px 0 10px 0; position: relative; overflow: hidden;">
+    <!-- Зелёная заливка (изначально 0%) -->
+    <div id="progressBar" style="width: 0%; height: 12px; background: #22c55e; border-radius: 6px; transition: width 0.4s ease;"></div>
+  </div>
+
+  <!-- Кнопка -->
+  <button id="checkBtn" style="width: 100%; padding: 8px 0; background: #1a73e8; color: #fff; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer;">
+    Проверить →
+  </button>
+
+  <!-- Текст с процентом (изначально скрыт) -->
+  <div id="percentBlock" style="text-align: center; font-size: 20px; color: #333; margin-top: 12px; font-weight: 600; display: none;">
+    Уровень безопасности: <span id="percentText" style="color: #22c55e; font-weight: 700;">0%</span>
+  </div>
+
+</div>
+
+<script>
+  let progress = 0;
+  let isFirstClick = true;
+  const progressBar = document.getElementById('progressBar');
+  const percentText = document.getElementById('percentText');
+  const percentBlock = document.getElementById('percentBlock');
+  const checkBtn = document.getElementById('checkBtn');
+
+  checkBtn.addEventListener('click', function() {
+    // Показываем блок с процентом при первом нажатии
+    if (isFirstClick) {
+      percentBlock.style.display = 'block';
+      isFirstClick = false;
+    }
+
+    // Увеличиваем на 40%, но не больше 100%
+    progress = Math.min(progress + 40, 100);
+    
+    // Обновляем шкалу
+    progressBar.style.width = progress + '%';
+    
+    // Обновляем текст с процентом
+    percentText.textContent = progress + '%';
+
+    // Если достигли 100%
+    if (progress === 100) {
+      setTimeout(() => alert('✅ Достигнут максимум безопасности!'), 300);
+    }
+  });
+</script>
